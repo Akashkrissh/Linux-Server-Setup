@@ -1,0 +1,42 @@
+# =============================================================================
+# Fail2Ban Jail Configuration
+# Place at: /etc/fail2ban/jail.local
+# After editing: sudo systemctl restart fail2ban
+# =============================================================================
+
+[DEFAULT]
+# Ban duration: 1 hour (use -1 for permanent)
+bantime  = 3600
+
+# Time window for counting failures
+findtime = 600
+
+# Number of failures before ban
+maxretry = 5
+
+# Ignore local and private IP ranges
+ignoreip = 127.0.0.1/8 ::1 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+
+# Email notifications (optional — set destemail and sender)
+# destemail = admin@yourdomain.com
+# sender    = fail2ban@yourdomain.com
+# action    = %(action_mwl)s
+
+# =============================================================================
+# SSH Jail
+# =============================================================================
+[sshd]
+enabled  = true
+port     = ssh
+maxretry = 5
+bantime  = 3600
+findtime = 600
+logpath  = %(sshd_log)s
+backend  = %(sshd_backend)s
+
+# =============================================================================
+# Useful commands
+# =============================================================================
+# Status:       sudo fail2ban-client status sshd
+# Unban IP:     sudo fail2ban-client unban <IP>
+# Live logs:    sudo tail -f /var/log/fail2ban.log

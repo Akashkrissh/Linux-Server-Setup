@@ -1,0 +1,41 @@
+# =============================================================================
+# Hardened SSH Configuration Template
+# Place at: /etc/ssh/sshd_config
+# After editing: sudo sshd -t && sudo systemctl restart ssh
+# =============================================================================
+
+# Network
+Port 22
+AddressFamily inet
+ListenAddress 0.0.0.0
+
+# Authentication — key-based only
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+PermitEmptyPasswords no
+ChallengeResponseAuthentication no
+UsePAM yes
+
+# Brute-force mitigation
+MaxAuthTries 3
+MaxSessions 5
+LoginGraceTime 60
+
+# Session keepalive
+ClientAliveInterval 300
+ClientAliveCountMax 2
+
+# Disable unnecessary features
+X11Forwarding no
+AllowAgentForwarding no
+AllowTcpForwarding no
+PrintMotd no
+
+# Logging
+SyslogFacility AUTH
+LogLevel VERBOSE
+
+# Subsystem
+Subsystem sftp /usr/lib/openssh/sftp-server

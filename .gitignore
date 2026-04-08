@@ -1,0 +1,25 @@
+# Keys and secrets — never commit these
+*.pem
+*.key
+*.pub
+id_rsa*
+id_ed25519*
+authorized_keys
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Backup files created by scripts
+*.bak.*
